@@ -1,0 +1,20 @@
+version: 1
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER:nhi_admin
+      POSTGRES_PASSWORD:localpassword
+      POSTGRES_DB:nhi_core
+    ports: ["5432:5432"]
+  
+  neo4j:
+    image: neo4j:latest
+    environment:
+      NEO4J_AUTH:neo4j/localpassword
+    ports: ["7474:7474", "7687:7687"]
+  
+  opa:
+  image: openpolicyagent/opa:latest
+  command: ["run","--server","--log-lever=debug"]
+  ports: ["8181:8181"]
